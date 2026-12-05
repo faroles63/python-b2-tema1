@@ -62,24 +62,52 @@ tasks: Dict[int, Task] = {}
 
 
 def create_task(title: str) -> int:
-    # Write here your code
-    pass
+    task_id = len(tasks) + 1
+
+    task = Task(
+        id=task_id,
+        title=title,
+        status=TaskStatus.PENDING
+    )
+
+    tasks[task_id] = task
+
+    return task_id
 
 
 def change_task_status(task_id: int, new_status: TaskStatus) -> bool:
-    # Write here your code
-    pass
+    if task_id in tasks:
+        current_task = tasks[task_id]
+
+        updated_task = Task(
+            id=current_task.id,
+            title=current_task.title,
+            status=new_status
+        )
+
+        tasks[task_id] = updated_task
+
+        return True
+
+    return False
 
 
 def list_tasks() -> None:
-    # Write here your code
-    pass
-
-
+    for task in tasks.values():
+        print(
+            f"ID: {task.id}, "
+            f"Title: {task.title}, "
+            f"Status: {task.status.value}"
+        )
+        
+        
+        
+        
+        
 # Para probar el código, descomenta las siguientes líneas 
-# if __name__ == "__main__":
-#     id1 = create_task("Learn Python")
-#     id2 = create_task("Read Enum documentation")
-#     change_task_status(id1, TaskStatus.IN_PROGRESS)
-#     change_task_status(id2, TaskStatus.COMPLETED)
-#     list_tasks()
+if __name__ == "__main__":
+     id1 = create_task("Learn Python")
+     id2 = create_task("Read Enum documentation")
+     change_task_status(id1, TaskStatus.IN_PROGRESS)
+     change_task_status(id2, TaskStatus.COMPLETED)
+     list_tasks()
