@@ -1,4 +1,4 @@
-# Tema 1. Datos y algoritmos en Python
+  # Tema 1. Datos y algoritmos en Python
 
 ## 🗒️ Requisitos
 
